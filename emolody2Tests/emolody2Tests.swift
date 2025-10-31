@@ -6,7 +6,7 @@
 //
 
 import XCTest
-@testable import emolody2
+@testable import Emolody
 
 final class emolody2Tests: XCTestCase {
 

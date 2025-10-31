@@ -1,14 +1,7 @@
-//
-//  SplashView.swift
-//  Emolody
-//
-//  Created by toleen alghamdi on 14/04/1447 AH.
-//
 import SwiftUI
 
-/// شاشة الترحيب (الشعار). تبقى ثانيتين ثم تنتقل تلقائيًا لخطوة إدخال الرقم.
 struct SplashView: View {
-    var onFinished: () -> Void    // يستدعى بعد ثانيتين
+    let onFinished: () -> Void   // ← مهم
 
     var body: some View {
         GeometryReader { geo in
@@ -18,11 +11,10 @@ struct SplashView: View {
             let subtitleSize = max(14, width * 0.035)
 
             ZStack {
-                // نفس تدرّج ألوان صاحبتك (بدون Color(hex:) لتجنّب التعارض)
                 LinearGradient(
                     colors: [
-                        Color(red: 240/255, green: 231/255, blue: 1.00), // F0E7FF
-                        Color(red: 234/255, green: 216/255, blue: 1.00)  // EAD8FF
+                        Color(red: 240/255, green: 231/255, blue: 1.00),
+                        Color(red: 234/255, green: 216/255, blue: 1.00)
                     ],
                     startPoint: .topLeading, endPoint: .bottomTrailing
                 )
@@ -34,7 +26,7 @@ struct SplashView: View {
                     HStack(alignment: .bottom, spacing: 6) {
                         Text("Emo")
                             .font(.system(size: titleSize, weight: .semibold, design: .rounded))
-                            .foregroundColor(Color(red: 155/255, green: 123/255, blue: 1.0)) // 9B7BFF
+                            .foregroundColor(Color(red: 155/255, green: 123/255, blue: 1.0))
 
                         Text("lody")
                             .font(.system(size: titleSize, weight: .black, design: .rounded))
@@ -58,9 +50,8 @@ struct SplashView: View {
             }
         }
         .onAppear {
-            // بعد ثانيتين ننتقل لصفحة إدخال الرقم
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                onFinished()
+                onFinished() // ← يرجّع التحكم لـ EmolodyApp
             }
         }
     }

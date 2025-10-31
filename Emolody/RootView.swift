@@ -59,7 +59,7 @@ struct RootView: View {
 
     var body: some View {
         NavigationStack(path: $router.path) {
-
+            
             // البداية: Splash → EnterPhone
             SplashView { router.go(.enterPhone) }
                 .navigationDestination(for: Route.self) { route in
@@ -74,11 +74,7 @@ struct RootView: View {
                         }
 
                     case .verifyPhone(let number):
-                        VerifyNumberView(phoneNumber: number) {
-                            user.phone = number
-                            user.save()
-                            router.go(.onboardingProfile)
-                        }
+                        Color.clear
 
                     case .onboardingProfile:
                         OnboardingProfileView(user: user) {
